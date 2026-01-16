@@ -1,0 +1,11 @@
+# Requirements for EQ Bot Login
+# Extracted from https://github.com/GontikR99/r99info
+
+# Discord bot library (note: uses older API, may need discord.py==1.7.3 for compatibility)
+discord.py>=1.0.0,<2.0.0
+
+# OpenCV for screenshot template matching
+opencv-python>=4.0.0
+
+# NumPy (required by OpenCV)
+numpy>=1.19.0

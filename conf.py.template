@@ -1,0 +1,18 @@
+# conf.py.template: Configuration for EQ Bot Login
+# Copy this file to conf.py and fill in your values
+# Extracted from https://github.com/GontikR99/r99info
+
+# Path to your EverQuest installation directory (where eqgame.exe is located)
+EQ_DIR = "/path/to/everquest"
+
+# Discord bot token (from Discord Developer Portal)
+TOKEN = "your_discord_bot_token"
+
+# EverQuest account credentials
+ACCOUNT = "your_eq_account_name"
+PASSWORD = "your_eq_password"
+
+# Duration in seconds before automatic restart (even if everything is working)
+# This helps recover from Discord connection issues that can't be detected
+# Default: 4 hours (4 * 60 * 60 = 14400 seconds)
+RELOG_DURATION = 4 * 60 * 60
