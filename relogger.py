@@ -318,9 +318,9 @@ def launch_eq():
 
 
 def launch_bot():
-    """Start the bot process"""
-    _LOGGER.info("Starting bot")
-    os.system("./botmain.py")
+    """Run the in-game idle loop until disconnect or hard-cycle timer."""
+    _LOGGER.info("Starting idle loop")
+    os.system("./main_idle.py")
 
 
 if __name__ == '__main__':

@@ -1,18 +1,37 @@
-# conf.py.template: Configuration for EQ Bot Login
-# Copy this file to conf.py and fill in your values
-# Extracted from https://github.com/GontikR99/r99info
+# conf.py.template: Configuration for the hands-off EQ relogger.
+# Copy this file to conf.py and fill in your values.
 
-# Path to your EverQuest installation directory (where eqgame.exe is located)
+# --- EverQuest install + credentials --------------------------------------
+
+# Path to the EverQuest directory containing eqgame.exe
 EQ_DIR = "/path/to/everquest"
 
-# Discord bot token (from Discord Developer Portal)
-TOKEN = "your_discord_bot_token"
-
 # EverQuest account credentials
-ACCOUNT = "your_eq_account_name"
+ACCOUNT  = "your_eq_account_name"
 PASSWORD = "your_eq_password"
 
-# Duration in seconds before automatic restart (even if everything is working)
-# This helps recover from Discord connection issues that can't be detected
-# Default: 4 hours (4 * 60 * 60 = 14400 seconds)
+# Hard-cycle safety net: relogger restarts the whole loop after this many
+# seconds even if the client appears healthy. Default 4 hours.
 RELOG_DURATION = 4 * 60 * 60
+
+# --- Remote log forwarding ------------------------------------------------
+
+# Generic HTTP webhook that receives batched JSON: {"lines": [...], "host": "...", "ts": "..."}
+LOG_WEBHOOK_URL = "https://example.com/eq-logs"
+
+# Optional headers (e.g. {"Authorization": "Bearer xxx"})
+LOG_WEBHOOK_HEADERS = {}
+
+# --- Local screenshot monitoring page -------------------------------------
+
+WEB_HOST            = "0.0.0.0"
+WEB_PORT            = 8080
+# Required. Pass as ?token=... or Authorization: Bearer <token>.
+WEB_AUTH_TOKEN      = "change-me"
+# Seconds between EQ window screenshots served at /screenshot.png
+SCREENSHOT_INTERVAL = 3
+
+# --- Optional Discord alerter --------------------------------------------
+
+# Leave blank to disable. Only "logged in" / "disconnected" / errors are posted.
+DISCORD_WEBHOOK_URL = ""
